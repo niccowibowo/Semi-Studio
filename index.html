@@ -3,155 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Semi Kreatif</title>
+  <title>Semi Kreatif — Studio</title>
+  <meta name="description" content="Semi Kreatif — simple, modern, and thoughtful design & branding studio. We turn ideas into meaningful visual experiences." />
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="CSS/style.css" />
 </head>
 <body>
-  <!-- ─── NAVBAR ──────────────────────────────────── -->
-  <nav>
-    <div class="logo"><img src="Asset/Logo/Logo Semi.svg" alt=""></div>
-    <a href="hamburger" class="nav-cta"><img src="Asset/Arrow.svg" alt=""></a>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#projects" onclick="toggleMenu()">Project</a>
-    <a href="#contact" onclick="toggleMenu()">Contact</a>
-    <a href="#contact" class="btn-start" style="text-align:center; margin-top:0.5rem;" onclick="toggleMenu()">Start a project</a>
-  </div>
+  <header id="navbar" class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <!-- if you have an svg logo in Asset/Logo keep it, otherwise the text fallback looks refined -->
+        <img src="Asset/Logo/Logo%20Semi.svg" alt="Semi Kreatif" class="brand-logo" onerror="this.style.display='none'" />
+        <span class="brand-text">Semi Kreatif</span>
+      </a>
 
-  <!-- ─── HERO ─────────────────────────────────────── -->
-  <div class="hero">
-    <h1>Buat ide menjadi<br/>Keajaiban<br/>di <em>SEMI KREATIF</em></h1>
-  </div>
+      <nav class="nav">
+        <ul class="nav-links" role="list">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Start a project</a>
 
-  <!-- ─── VIDEO ────────────────────────────────────── -->
-  <div class="video-wrap">
-    <div class="video-placeholder" onclick="alert('Video player — ganti dengan embed video kamu!')">
-      <!-- Ganti src di bawah dengan gambar thumbnail video kamu -->
-      <div style="width:100%;height:100%;background:linear-gradient(135deg,#2d5a27,#4a7c3f,#7b4fb5);border-radius:12px;"></div>
-      <div class="play-btn">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="#contact" class="btn-start mobile-cta">Start a project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1>Buat ide menjadi keajaiban di <em>Semi Kreatif</em></h1>
+          <p class="lead">Studio desain dan branding yang mengutamakan kesederhanaan, ketelitian, dan pengalaman pengguna yang berkesan. Kami membantu brand menjadi mudah diingat dan terasa premium.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn-start">Start a project</a>
+            <a href="#projects" class="btn-ghost">Our work</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <!-- Decorative visual — use existing assets if available -->
+          <div class="hero-card">
+            <div class="hero-card-inner"> 
+              <!-- placeholder; replace with image or mockup in Asset -->
+              <svg width="240" height="160" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g" x1="0" x2="1">
+                    <stop offset="0" stop-color="#7B61FF" />
+                    <stop offset="1" stop-color="#4FAF6A" />
+                  </linearGradient>
+                </defs>
+                <rect rx="12" width="240" height="160" fill="url(#g)" />
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ─── ABOUT ─────────────────────────────────────── -->
-  <section class="about">
-    <div class="about-inner">
-      <h2><em>Ide</em> yang membuat semua keajaiban, visual, dan fungsi menjadi lebih bermakna</h2>
-      <div class="about-meta">
-        <strong>Kami berkomitmen</strong>
-        brand anda mudah diingat
+    <section class="video" aria-labelledby="video-heading">
+      <div class="container">
+        <h2 id="video-heading">What we do</h2>
+        <p class="muted">A short introduction — replace with your showreel or case study video.</p>
+        <div class="video-wrap">
+          <button class="video-placeholder" id="playVideo" aria-label="Play video">
+            <div class="video-thumb"></div>
+            <div class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </button>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── PROJECTS ──────────────────────────────────── -->
-  <section class="projects" id="projects">
-    <div class="projects-inner">
-      <h2>Personal Project</h2>
-      <div class="projects-grid">
-
-        <div class="project-card">
-          <div class="project-card-img">🦊</div>
-          <div class="project-card-body">
-            <h3>Project 01</h3>
-            <p>Lorem Ipsum Dolor Sit amet</p>
-            <a href="#" class="btn-learn">Learn more</a>
-          </div>
+    <section class="about" id="about">
+      <div class="container about-inner">
+        <div class="about-text">
+          <h2><em>Ide</em> yang membuat semua keajaiban, visual, dan fungsi menjadi lebih bermakna</h2>
+          <p class="muted">Kami merancang identitas visual, website, dan pengalaman produk dengan fokus pada detail. Pendekatan kami sederhana namun strategis — hasilnya elegan dan mudah diingat.</p>
         </div>
-
-        <div class="project-card">
-          <div class="project-card-img">🌿</div>
-          <div class="project-card-body">
-            <h3>Project 01</h3>
-            <p>Lorem Ipsum Dolor Sit amet</p>
-            <a href="#" class="btn-learn">Learn more</a>
-          </div>
+        <div class="about-meta">
+          <dl>
+            <div>
+              <dt>Services</dt>
+              <dd>Branding — Web Design — Visual Identity</dd>
+            </div>
+            <div>
+              <dt>Approach</dt>
+              <dd>Concept · Prototype · Launch</dd>
+            </div>
+            <div>
+              <dt>Clients</dt>
+              <dd>Startup · Small Business · Personal Brands</dd>
+            </div>
+          </dl>
         </div>
-
-        <div class="project-card">
-          <div class="project-card-img">🎨</div>
-          <div class="project-card-body">
-            <h3>Project 01</h3>
-            <p>Lorem Ipsum Dolor Sit amet</p>
-            <a href="#" class="btn-learn">Learn more</a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-card-img">✨</div>
-          <div class="project-card-body">
-            <h3>Project 01</h3>
-            <p>Lorem Ipsum Dolor Sit amet</p>
-            <a href="#" class="btn-learn">Learn more</a>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── CTA ───────────────────────────────────────── -->
-  <section class="cta-section">
-    <div class="cta-inner">
-      <h2>Mari kita ciptakan bersama<br/>sesuatu yang <em>luar biasa</em></h2>
-      <a href="#contact" class="btn-start">Start a project</a>
-    </div>
-  </section>
+    <section class="projects" id="projects">
+      <div class="container projects-inner">
+        <h2>Selected work</h2>
+        <p class="muted">A curated selection to show range and craft.</p>
 
-  <!-- ─── FOOTER ────────────────────────────────────── -->
+        <div class="projects-grid">
+
+          <article class="project-card" tabindex="0">
+            <div class="project-card-img" aria-hidden="true">🦊</div>
+            <div class="project-card-body">
+              <h3>Project 01</h3>
+              <p class="muted">Brand & visual identity for a boutique product.</p>
+              <a href="#" class="btn-learn">View case</a>
+            </div>
+          </article>
+
+          <article class="project-card" tabindex="0">
+            <div class="project-card-img" aria-hidden="true">🌿</div>
+            <div class="project-card-body">
+              <h3>Project 02</h3>
+              <p class="muted">Website and product screens.</p>
+              <a href="#" class="btn-learn">View case</a>
+            </div>
+          </article>
+
+          <article class="project-card" tabindex="0">
+            <div class="project-card-img" aria-hidden="true">🎨</div>
+            <div class="project-card-body">
+              <h3>Project 03</h3>
+              <p class="muted">Campaign visuals and assets.</p>
+              <a href="#" class="btn-learn">View case</a>
+            </div>
+          </article>
+
+          <article class="project-card" tabindex="0">
+            <div class="project-card-img" aria-hidden="true">✨</div>
+            <div class="project-card-body">
+              <h3>Project 04</h3>
+              <p class="muted">Illustration and motion direction.</p>
+              <a href="#" class="btn-learn">View case</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-inner">
+        <h2>Mari kita ciptakan bersama sesuatu yang <em>luar biasa</em></h2>
+        <a href="#contact" class="btn-start large">Start a project</a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <div class="contact-info">
+          <h3>Let's talk</h3>
+          <p class="muted">Tell us about your idea — we'll propose the best approach to bring it to life.</p>
+
+          <ul class="contact-list">
+            <li><strong>Phone</strong><br/>(+62) 813 5864 7502</li>
+            <li><strong>Email</strong><br/>niccowibowo0@gmail.com</li>
+            <li><strong>Location</strong><br/>Indonesia</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" action="mailto:niccowibowo0@gmail.com" method="post" enctype="text/plain">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+
+          <button type="submit" class="btn-start">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <div class="footer-inner">
-
+    <div class="container footer-inner">
       <div class="footer-col">
-        <h4>Contact Us</h4>
+        <h4>Contact</h4>
         <p>(+62) 813 5864 7502</p>
         <p>niccowibowo0@gmail.com</p>
       </div>
-
       <div class="footer-col">
-        <h4>Connect with Us</h4>
-        <a href="#">LinkedIn</a>
-        <a href="#">Instagram</a>
-        <a href="#">Behance</a>
-        <a href="#">GitHub</a>
+        <h4>Connect</h4>
+        <nav class="footer-nav"><a href="#">LinkedIn</a> <a href="#">Instagram</a> <a href="#">Behance</a></nav>
       </div>
-
       <div class="footer-col">
-        <h4>Join Us</h4>
-        <a href="#">Qualified</a>
-        <a href="#">Visit Studio</a>
+        <h4>Studio</h4>
+        <p class="muted">Small studio focused on thoughtful design and clean execution.</p>
       </div>
-
       <div class="footer-col">
-        <h4>Portfolio</h4>
-        <a href="#">Dribbble</a>
-        <a href="#">Figma</a>
-        <a href="#">Behance</a>
+        <h4>Legal</h4>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
       </div>
-
     </div>
-
-    <div class="footer-logo">
-      <img src="Asset/Logo/Logo Footer.svg" alt="Semi Kreatif Logo">
-    </div>
-
-    <hr class="footer-divider"/>
-    <div class="footer-bottom">
-      © 2025 Semi Kreatif. All rights reserved.
-    </div>
+    <div class="footer-bottom">© 2025 Semi Kreatif. All rights reserved.</div>
   </footer>
 
-  <!-- ─── SCRIPTS ───────────────────────────────────── -->
+  <!-- Video modal (hidden) -->
+  <div id="videoModal" class="modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeVideo" aria-label="Close">×</button>
+      <div class="modal-content" id="modalContent">
+        <!-- We intentionally leave the iframe src blank — it'll be set from JS if you want to play a video. -->
+        <div class="modal-placeholder">Replace with your video embed (iframe) — or set video ID in script.js.</div>
+      </div>
+    </div>
+  </div>
+
   <script src="JS/script.js"></script>
 </body>
 </html>
