@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEMI KREATIF — Studio Ide &amp; Identitas</title>
+<meta name="description" content="SEMI KREATIF adalah studio kreatif yang mengubah ide menjadi identitas visual yang bermakna.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:   '#F2ECE7',
+          paper: '#1A1A1A',
+          g1:    '#1a1a1a',
+          g2:    '#2a2a2a',
+          g3:    '#FF7753',
+          hl:    '#2e2e2e',
+        },
+        fontFamily: {
+          serif: ['"Instrument Serif"', 'serif'],
+          sans:  ['Inter', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-ink text-paper font-sans antialiased selection:bg-paper selection:text-ink">
+
+<!-- grain overlay -->
+<svg class="grain" width="100%" height="100%" aria-hidden="true">
+  <filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+</svg>
+
+<!-- custom cursor -->
+<div class="cur-ring" id="curRing"></div>
+<div class="cur-dot" id="curDot"></div>
+
+<!-- scroll progress -->
+<div id="progress"></div>
+
+<!-- page-transition wipe -->
+<div class="wipe" id="wipe"></div>
+
+<!-- NAV -->
+<header class="fixed top-0 left-0 w-full z-50">
+  <div class="flex items-center justify-between px-6 md:px-12 py-6 backdrop-blur-md bg-ink/50 border-b border-hl/60">
+    <a href="#" class="logo" aria-label="My Web Page">
+                    <img
+                        src="Assets/Navbaf/Logo.svg"
+                        alt="Semi Kreatif Logo"
+                        class="logo-img"
+                        width="40"
+                        height="40"
+                        loading="eager"
+                        decoding="async"
+                    />
+                </a>
+    <nav class="hidden md:flex items-center gap-10 text-[13px] tracking-[0.12em] uppercase text-paper/80">
+      <a href="#project" class="u-link">Project</a>
+      <a href="#contact" class="u-link">Contact</a>
+    </nav>
+    <button id="menuBtn" class="relative w-9 h-9 flex flex-col items-center justify-center gap-[6px]" aria-label="Buka menu" aria-expanded="false">
+      <span id="barTop" class="block w-7 h-[1px] bg-paper"></span>
+      <span id="barBot" class="block w-7 h-[1px] bg-paper"></span>
+    </button>
+  </div>
+</header>
+
+<!-- FULLSCREEN MENU -->
+<div id="menu-overlay" class="fixed inset-0 z-40 bg-ink opacity-0">
+  <div class="h-full w-full flex flex-col justify-center px-8 md:px-24">
+    <nav class="flex flex-col gap-2 md:gap-4">
+      <a data-menu-link href="#home" class="menu-item font-serif text-[15vw] md:text-[7vw] leading-[1.05] hover:italic transition-all">Home</a>
+      <a data-menu-link href="#project" class="menu-item font-serif text-[15vw] md:text-[7vw] leading-[1.05] hover:italic transition-all">Project</a>
+      <a data-menu-link href="#project" class="menu-item font-serif text-[15vw] md:text-[7vw] leading-[1.05] hover:italic transition-all">Portfolio</a>
+      <a data-menu-link href="#contact" class="menu-item font-serif text-[15vw] md:text-[7vw] leading-[1.05] hover:italic transition-all">Contact</a>
+    </nav>
+    <div class="menu-item mt-14 flex flex-col md:flex-row gap-2 md:gap-10 text-g3 text-sm tracking-wide">
+      <span>(+62) 813 5864 7502</span>
+      <span>niccowibowo0@gmail.com</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section id="home" class="relative min-h-screen flex flex-col justify-between px-6 md:px-12 pt-32 pb-10 overflow-hidden">
+    <div class="flex-1 flex flex-col justify-center max-w-6xl">
+      <p class="hero-in uppercase text-[12px] tracking-[0.25em] text-g3 mb-6 opacity-0">Studio Ide &amp; Identitas — Est. Jember</p>
+      <h1 class="font-serif leading-[0.95] tracking-tight text-[13vw] md:text-[7vw]">
+        <div class="word-mask block"><span class="word">Buat</span></div>
+        <div class="word-mask block"><span class="word">ide</span> <span class="word">menjadi</span></div>
+        <div class="word-mask block"><span class="word italic text-g3">keajaiban</span></div>
+      </h1>
+      <p class="hero-in font-serif italic text-2xl md:text-3xl mt-6 text-paper/60 opacity-0">di SEMI KREATIF.</p>
+    </div>
+
+    <div class="hero-in flex flex-col md:flex-row md:items-end md:justify-between gap-8 opacity-0 border-t border-hl pt-8">
+      <p class="max-w-md text-g3 text-[15px] leading-relaxed">
+        Kami memadukan ilustrasi, identitas, dan gerak menjadi satu bahasa visual
+        yang membuat brand Anda mudah diingat.
+      </p>
+      <a href="#contact" class="magnetic inline-flex items-center gap-3 border border-paper rounded-full px-7 py-3 text-[13px] tracking-[0.1em] uppercase hover:bg-paper hover:text-ink transition-colors duration-500 w-fit">
+        Start a Project
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="hidden md:flex absolute bottom-10 right-12 items-center gap-3 text-g3 text-[11px] tracking-[0.2em] uppercase">
+      <span class="w-8 h-[1px] bg-g3 inline-block"></span> Gulir
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="border-t border-hl px-6 md:px-12 py-28 md:py-40">
+    <div class="max-w-5xl">
+      <p class="reveal opacity-0 uppercase text-[12px] tracking-[0.25em] text-g3 mb-8">Filosofi</p>
+      <div class="grid md:grid-cols-[2fr,1fr] gap-10 md:gap-16 items-start">
+        <h2 class="reveal opacity-0 font-serif leading-[1.08] text-[9vw] md:text-[3.6vw]">
+          <span class="italic text-g3">Ide</span> yang membuat semua keajaiban, visual, dan fungsi menjadi lebih bermakna.
+        </h2>
+        <p class="reveal opacity-0 font-serif italic text-xl md:text-2xl text-paper/50 leading-snug md:pt-4">
+          Kami berkomitmen brand Anda mudah diingat — dari sketsa pertama hingga piksel terakhir.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="project" class="border-t border-hl px-6 md:px-12 py-24 md:py-32">
+    <div class="flex items-end justify-between flex-wrap gap-6 mb-14 border-b border-hl pb-8">
+      <div>
+        <p class="reveal opacity-0 uppercase text-[12px] tracking-[0.25em] text-g3 mb-4">Karya Terpilih</p>
+        <h2 class="reveal opacity-0 font-serif text-[10vw] md:text-[4vw] leading-none">Proyek Personal</h2>
+      </div>
+      <p class="reveal opacity-0 max-w-xs text-g3 text-sm leading-relaxed">Empat studi identitas &amp; ilustrasi yang lahir dari eksplorasi bebas studio.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-x-8 gap-y-16">
+
+      <a href="#" class="card group block">
+        <div class="relative overflow-hidden rounded-md aspect-[4/3] bg-g1 border border-hl flex items-center justify-center">
+          <span class="card-placeholder font-serif italic text-7xl text-g2 select-none">01</span>
+          <div class="card-overlay absolute inset-0 bg-ink/0 group-hover:bg-ink/30"></div>
+        </div>
+        <div class="reveal opacity-0 flex items-start justify-between mt-6">
+          <div>
+            <h3 class="font-serif text-3xl">Gudeg Lumintu</h3>
+            <p class="text-g3 text-sm mt-1">Identitas visual &amp; ilustrasi kemasan</p>
+          </div>
+          <span class="u-link text-[12px] uppercase tracking-[0.1em] whitespace-nowrap mt-2">Learn more</span>
+        </div>
+      </a>
+
+      <a href="#" class="card group block">
+        <div class="relative overflow-hidden rounded-md aspect-[4/3] bg-g1 border border-hl flex items-center justify-center">
+          <span class="card-placeholder font-serif italic text-7xl text-g2 select-none">02</span>
+          <div class="card-overlay absolute inset-0 bg-ink/0 group-hover:bg-ink/30"></div>
+        </div>
+        <div class="reveal opacity-0 flex items-start justify-between mt-6">
+          <div>
+            <h3 class="font-serif text-3xl">Solok Sakato</h3>
+            <p class="text-g3 text-sm mt-1">Ilustrasi editorial untuk penerbit</p>
+          </div>
+          <span class="u-link text-[12px] uppercase tracking-[0.1em] whitespace-nowrap mt-2">Learn more</span>
+        </div>
+      </a>
+
+      <a href="#" class="card group block">
+        <div class="relative overflow-hidden rounded-md aspect-[4/3] bg-g1 border border-hl flex items-center justify-center">
+          <span class="card-placeholder font-serif italic text-7xl text-g2 select-none">03</span>
+          <div class="card-overlay absolute inset-0 bg-ink/0 group-hover:bg-ink/30"></div>
+        </div>
+        <div class="reveal opacity-0 flex items-start justify-between mt-6">
+          <div>
+            <h3 class="font-serif text-3xl">Loka Rupa</h3>
+            <p class="text-g3 text-sm mt-1">Sistem identitas studio arsitektur</p>
+          </div>
+          <span class="u-link text-[12px] uppercase tracking-[0.1em] whitespace-nowrap mt-2">Learn more</span>
+        </div>
+      </a>
+
+      <a href="#" class="card group block">
+        <div class="relative overflow-hidden rounded-md aspect-[4/3] bg-g1 border border-hl flex items-center justify-center">
+          <span class="card-placeholder font-serif italic text-7xl text-g2 select-none">04</span>
+          <div class="card-overlay absolute inset-0 bg-ink/0 group-hover:bg-ink/30"></div>
+        </div>
+        <div class="reveal opacity-0 flex items-start justify-between mt-6">
+          <div>
+            <h3 class="font-serif text-3xl">Nuswa Rara</h3>
+            <p class="text-g3 text-sm mt-1">Motion identity &amp; sound branding</p>
+          </div>
+          <span class="u-link text-[12px] uppercase tracking-[0.1em] whitespace-nowrap mt-2">Learn more</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class= "relative border-t border-hl px-6 md:px-12 pt-28 md:pt-36 pb-14 overflow-hidden">
+    <div class="relative z-10 max-w-4xl">
+      <p class="reveal opacity-0 uppercase text-[12px] tracking-[0.25em] text-g3 mb-8">Mulai Bersama</p>
+      <h2 class="reveal opacity-0 font-serif leading-[1.05] text-[10vw] md:text-[4.4vw] mb-12">
+        Mari kita ciptakan sesuatu yang <span class="italic text-g3">luar biasa.</span>
+      </h2>
+      <a href="mailto:niccowibowo0@gmail.com" class="magnetic reveal opacity-0 inline-flex items-center gap-3 border border-paper rounded-full px-7 py-3 text-[13px] tracking-[0.1em] uppercase hover:bg-paper hover:text-ink transition-colors duration-500 w-fit">
+        Start a Project <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="reveal opacity-0 relative z-10 grid grid-cols-2 md:grid-cols-4 gap-10 mt-24 pt-10 border-t border-hl text-sm">
+      <div>
+        <p class="uppercase text-[11px] tracking-[0.2em] text-g3 mb-4">Contact Us</p>
+        <p class="text-paper/80 leading-relaxed">(+62) 813 5864 7502<br>niccowibowo0@gmail.com</p>
+      </div>
+      <div>
+        <p class="uppercase text-[11px] tracking-[0.2em] text-g3 mb-4">Connect</p>
+        <div class="flex flex-col gap-2 text-paper/80">
+          <a href="#" class="u-link w-fit">Instagram</a>
+          <a href="#" class="u-link w-fit">LinkedIn</a>
+        </div>
+      </div>
+      <div>
+        <p class="uppercase text-[11px] tracking-[0.2em] text-g3 mb-4">Join Us</p>
+        <div class="flex flex-col gap-2 text-paper/80">
+          <a href="#" class="u-link w-fit">Qualified</a>
+          <a href="#" class="u-link w-fit">Visit Studio</a>
+        </div>
+      </div>
+      <div>
+        <p class="uppercase text-[11px] tracking-[0.2em] text-g3 mb-4">Portfolio</p>
+        <div class="flex flex-col gap-2 text-paper/80">
+          <a href="#" class="u-link w-fit">Dribbble</a>
+          <a href="#" class="u-link w-fit">Figma</a>
+          <a href="#" class="u-link w-fit">Behance</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex items-center justify-between text-[11px] text-g3 tracking-wide">
+      <span>© 2026 Semi Kreatif. Seluruh hak cipta dilindungi.</span>
+      <span>Jember, Indonesia</span>
+    </div>
+
+    <div class="wordmark select-none pointer-events-none absolute left-0 right-0 -bottom-[6vw] text-center text-[26vw] leading-none whitespace-nowrap font-serif">semi</div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js" defer></script>
+</body>
+</html>
